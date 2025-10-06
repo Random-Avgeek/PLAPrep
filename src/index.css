@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.bg {
+    background: radial-gradient(circle at 50% 50%, #1f0035, #000000, #24000f, #001111, #140022);
+    min-height: 100vh;
+    color: blueviolet;
+    font-family: 'Poppins', sans-serif;
+    background-size: 200% 200%;
+    animation: movearound 10s ease-in-out infinite;
+}
+
+@keyframes movearound {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
