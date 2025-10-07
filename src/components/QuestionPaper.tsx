@@ -264,24 +264,7 @@ const partDQuestions = [
         question: 'Solve Maximum Product Subarray problem with dry run for [2, 3, -2, 4].',
         a: (
             <Answer>
-                <p>We track `maxSoFar` and `minSoFar` to handle negative numbers. A negative number can turn the smallest product into the largest.</p>
-                <table className="w-full text-left border-collapse mt-2">
-                    <thead>
-                        <tr>
-                            <th className="border-b p-2">Element</th>
-                            <th className="border-b p-2">maxSoFar</th>
-                            <th className="border-b p-2">minSoFar</th>
-                            <th className="border-b p-2">Result</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td className="p-2">2</td><td className="p-2">2</td><td className="p-2">2</td><td className="p-2">2</td></tr>
-                        <tr><td className="p-2">3</td><td className="p-2">max(3, 3*2) = 6</td><td className="p-2">min(3, 3*2) = 3</td><td className="p-2">6</td></tr>
-                        <tr><td className="p-2">-2</td><td className="p-2">max(-2, 6*-2, 3*-2) = -2</td><td className="p-2">min(-2, 6*-2, 3*-2) = -12</td><td className="p-2">6</td></tr>
-                        <tr><td className="p-2">4</td><td className="p-2">max(4, -2*4, -12*4) = 4</td><td className="p-2">min(4, -2*4, -12*4) = -48</td><td className="p-2">6</td></tr>
-                    </tbody>
-                </table>
-                 <p className="mt-2">Whoops, there's a mistake in the dry run provided by other AIs. Let's correct it. When the current element is positive, the logic works. But when it's negative, the max product can become the min, and vice-versa. The `tempMax` variable is crucial.</p>
+                 <p>We track `maxSoFar` and `minSoFar` to handle negative numbers. The key is that a negative number can turn the `minSoFar` (a large negative) into the new `maxSoFar`.</p>
                 <p><strong>Correct Dry Run for [2, 3, -2, 4]:</strong></p>
                 <CodeBlock code={
 `Initial: maxSoFar = 2, minSoFar = 2, result = 2
@@ -369,6 +352,84 @@ Final Result: 6`}/>
     }
 ];
 
+const allMCQs = [
+    // Original MCQs from Model Paper
+    { q: 'Which operator has the highest precedence in Java?', opts: ['a) +', 'b) *', 'c) ++', 'd) ='], answer: 'c' },
+    { q: 'Which of these is not a Java I/O class?', opts: ['a) BufferedReader', 'b) Scanner', 'c) DataStream', 'd) InputReader'], answer: 'd' },
+    { q: 'The control structure \'switch\' in Java is best suited for:', opts: ['a) Range testing', 'b) Multiple choices', 'c) Loops', 'd) Recursion'], answer: 'b' },
+    { q: 'Time complexity of Binary Search is:', opts: ['a) O(n)', 'b) O(log n)', 'c) O(n log n)', 'd) O(n²)'], answer: 'b' },
+    { q: 'Worst case time complexity of Quick Sort is:', opts: ['a) O(n log n)', 'b) O(n²)', 'c) O(log n)', 'd) O(n)'], answer: 'b' },
+    { q: 'Space complexity of Selection Sort is:', opts: ['a) O(1)', 'b) O(n)', 'c) O(log n)', 'd) O(n²)'], answer: 'a' },
+    { q: 'GCD(48, 18) using Euclid\'s Algorithm is:', opts: ['a) 6', 'b) 12', 'c) 18', 'd) 24'], answer: 'a' },
+    { q: 'Booth\'s Algorithm is used for:', opts: ['a) Division', 'b) Multiplication of signed numbers', 'c) Sorting', 'd) Modular arithmetic'], answer: 'b' },
+    { q: 'Chinese Remainder Theorem deals with:', opts: ['a) Linear equations', 'b) Congruences', 'c) Arrays', 'd) Graphs'], answer: 'b' },
+    { q: 'Time complexity of Segmented Sieve is:', opts: ['a) O(n log log n)', 'b) O(√n log log n)', 'c) O(n²)', 'd) O(log n)'], answer: 'b' },
+    { q: 'Euler\'s Phi function φ(10) = ?', opts: ['a) 2', 'b) 4', 'c) 5', 'd) 6'], answer: 'b' },
+    { q: 'Binary representation of 15 is:', opts: ['a) 1111', 'b) 1001', 'c) 1100', 'd) 1010'], answer: 'a' },
+    { q: 'After swapping nibbles of byte 100 in decimal, result is:', opts: ['a) 70', 'b) 100', 'c) 134', 'd) 160'], answer: 'c' },
+    { q: 'Binary representation of 9 is \'1001\'. Is it a palindrome?', opts: ['a) Yes', 'b) No'], answer: 'a' },
+    { q: 'Leader elements in [16, 17, 4, 3, 5, 2] are:', opts: ['a) 16,17', 'b) 17,5,2', 'c) 17,4', 'd) 5,2'], answer: 'b' },
+    { q: 'Maximum product subarray of [2,3,-2,4] is:', opts: ['a) 6', 'b) 8', 'c) 4', 'd) -2'], answer: 'a' },
+    { q: 'Max equilibrium sum in [2,3,-1,8,4] is:', opts: ['a) 7', 'b) 8', 'c) 10', 'd) 14'], answer: 'c' },
+    { q: 'Maximum sum of hourglass in 6x6 matrix is solved in:', opts: ['a) O(n²)', 'b) O(n³)', 'c) O(n)', 'd) O(log n)'], answer: 'a' },
+    { q: 'Karatsuba Algorithm uses how many multiplications for 2-digit numbers?', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 5'], answer: 'b' },
+    { q: 'Manacher\'s Algorithm time complexity is:', opts: ['a) O(n)', 'b) O(n log n)', 'c) O(n²)', 'd) O(√n)'], answer: 'a' },
+    { q: 'N Queens problem can be solved using:', opts: ['a) Greedy', 'b) Backtracking', 'c) Divide & Conquer', 'd) Dynamic Programming'], answer: 'b' },
+    { q: 'Josephus Problem with n=5, k=2 ends at position:', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 5'], answer: 'b' },
+    { q: 'Alice Apple Tree is a problem of:', opts: ['a) Trees', 'b) Simulation', 'c) Graph traversal', 'd) Sorting'], answer: 'b' },
+    { q: 'Toggle Switch problem uses:', opts: ['a) Bit manipulation', 'b) Arrays', 'c) Hashing', 'd) BFS'], answer: 'a' },
+    { q: 'Best case time complexity of Quick Sort is:', opts: ['a) O(n)', 'b) O(n log n)', 'c) O(n²)', 'd) O(log n)'], answer: 'b' },
+    { q: 'Selection Sort performs how many swaps in worst case?', opts: ['a) O(n²)', 'b) O(n)', 'c) O(log n)', 'd) O(1)'], answer: 'b' },
+    { q: 'Lexicographically first palindrome of \'abc\' is:', opts: ['a) \'aba\'', 'b) \'cac\'', 'c) \'bcb\'', 'd) \'abc\''], answer: 'a' },
+    { q: 'Sorted unique permutations of \'aab\' are:', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 6'], answer: 'b' },
+    { q: 'Combination formula for nCk is:', opts: ['a) n!/(k!(n-k)!)', 'b) n!/k!', 'c) n!×k!', 'd) (n-k)!/n!'], answer: 'a' },
+    { q: 'Majority element in [3,3,4,2,3,3,5] is:', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 5'], answer: 'b' },
+    { q: 'Maze Solving using BFS guarantees:', opts: ['a) Always shortest path', 'b) Any path', 'c) No path', 'd) Random traversal'], answer: 'a' },
+
+    // New MCQs from SAMPLE PDF
+    { q: 'What is the output of `System.out.println(a + b + "Hello" + a + b);` for `int a=5, b=2`?', opts: ['A. 7Hello52', 'B. 7Hello7', 'C. 7Hello5+2', 'D. Hello57'], answer: 'A' },
+    { q: 'What is the output of `System.out.println(10 + 20 + "30" + 40 + 50);`?', opts: ['A. 303090', 'B. 30304050', 'C. 303050', 'D. 303040'], answer: 'B' },
+    { q: 'What is the output of `System.out.println(x++ + ++x);` for `int x=5`?', opts: ['A. 10', 'B. 11', 'C. 12', 'D. 13'], answer: 'C' },
+    { q: 'For `int a=10, b=20;`, what is the output of `a++ > 10 && ++b > 20` and then `a + " " + b`?', opts: ['A. false 11 21', 'B. true 11 21', 'C. false 11 20', 'D. true 10 21'], answer: 'C' },
+    { q: 'Which is not a valid Java operator?', opts: ['A. instanceof', 'B. >>>', 'C. ^^', 'D. <<'], answer: 'C' },
+    { q: 'What is the output of `System.out.println(a << 1);` for `int a=4`?', opts: ['A. 8', 'B. 6', 'C. 10', 'D. 4'], answer: 'A' },
+    { q: 'What is the output of `System.out.println(a & b);` and `System.out.println(a && b);` for `boolean a = true, b = false;`?', opts: ['A. false false', 'B. false true', 'C. true false', 'D. true true'], answer: 'A' },
+    { q: 'What is the value of `b` in `int a=1; int b = a++ + a++ + a;`?', opts: ['A. 5', 'B. 4', 'C. 6', 'D. 7'], answer: 'C' },
+    { q: 'What is the output of the nested ternary: `a > b ? a > c ? a : c : b > c ? b : c` for `a=5, b=10, c=15`?', opts: ['A. 5', 'B. 10', 'C. 15', 'D. Compilation error'], answer: 'C' },
+    { q: 'What is the output of `(a|b)+(a&b)` for `a=4, b=3`?', opts: ['A. 7', 'B. 6', 'C. 8', 'D. 5'], answer: 'A' },
+    { q: 'What is the output of `b++ * ++a` for `a=2, b=3`?', opts: ['A. 6', 'B. 9', 'C. 8', 'D. 10'], answer: 'B' },
+    { q: 'What is the result of `System.out.println(10 * 20 + "30" + 40 * 2);`?', opts: ['A. 203040', 'B. 2003040', 'C. 203080', 'D. 2003080'], answer: 'D' },
+    { q: 'What is the final value of `i` in `int i=0; while(i++ < 5) { i++; }`?', opts: ['A. 5', 'B. 6', 'C. 7', 'D. Infinite loop'], answer: 'C' },
+    { q: 'What happens if you divide an integer by 0 in Java?', opts: ['A. 0', 'B. Infinity', 'C. ArithmeticException', 'D. NaN'], answer: 'C' },
+    { q: 'What is the output of `System.out.println(10 == 10.0);`?', opts: ['A. true', 'B. false', 'C. Compilation error', 'D. Runtime error'], answer: 'A' },
+    { q: 'What is printed by `System.out.println(x++ == ++y);` for `x=10, y=10`?', opts: ['A. true', 'B. false', 'C. Error', 'D. Depends on compiler'], answer: 'B' },
+    { q: 'What will be the output for the if-else-if block checking `a++ > 10` then `a == 11` for `a=10`?', opts: ['A. Greater', 'B. Equal', 'C. Lesser', 'D. Compilation error'], answer: 'B' },
+    { q: 'Which of the following is valid Java syntax?', opts: ['A. if (true); else;', 'B. if {true}', 'C. if (false)', 'D. if (1)'], answer: 'C' },
+    { q: 'What does the code `if((a>b) & (b++ > a))` print for `a=2, b=3`?', opts: ['A. 3', 'B. 4', 'C. Error', 'D. 2'], answer: 'B' },
+    { q: 'What is the output for `switch(6)` with a `default` case followed by `case 5` without breaks?', opts: ['A. Default', 'B. Five', 'C. Default Five', 'D. Compilation error'], answer: 'C' },
+    { q: 'What is the final value of `i` in a switch with fallthrough: `case 1: i+=2; case 2: i+=3; break;` if `i` starts at 1?', opts: ['A. 6', 'B. 3', 'C. 7', 'D. 10'], answer: 'A' },
+    { q: 'Does `if (x=1)` compile in Java?', opts: ['A. Yes, prints Hello', 'B. Compilation error', 'C. Runtime error', 'D. Prints nothing'], answer: 'B' },
+    { q: 'What is printed by `while(x-- > 5)` that contains `if(x==7) break;` starting with `x=10`?', opts: ['A. 7', 'B. 6', 'C. 5', 'D. Infinite loop'], answer: 'A' },
+    { q: 'What is printed by this code? `for (int i=0; i<5; i++){ if (i==3) break; System.out.print(i);}`', opts: ['A. 0123', 'B. 012', 'C. 123', 'D. 01234'], answer: 'B' },
+    { q: 'What is the time complexity of the Sieve of Eratosthenes?', opts: ['A. O(n log n)', 'B. O(n√n)', 'C. O(n²)', 'D. O(n log log n)'], answer: 'D' },
+    { q: 'What is the space complexity of the Sieve of Eratosthenes?', opts: ['A. O(log n)', 'B. O(n)', 'C. O(n log n)', 'D. O(√n)'], answer: 'B' },
+    { q: 'Which is a correct optimization in Sieve of Eratosthenes?', opts: ['A. Mark from p+1', 'B. Mark only even numbers', 'C. Mark from p2', 'D. Mark from p*p'], answer: 'D' },
+    { q: 'What preprocessing is needed for segmented sieve?', opts: ['A. Factor table', 'B. Nothing', 'C. Prime factorization', 'D. Primes up to √R using simple sieve'], answer: 'D' },
+    { q: 'For L=100, R=200, what is the size of the boolean array in segmented sieve?', opts: ['A. 99', 'B. 100', 'C. 101', 'D. 200'], answer: 'C' },
+    { q: 'Which is best for finding primes between 10⁹ and 10⁹+10⁵?', opts: ['A. Normal sieve', 'B. Incremental sieve', 'C. Segmented sieve', 'D. Trial division'], answer: 'C' },
+    { q: 'What is φ(100)?', opts: ['A. 40', 'B. 60', 'C. 80', 'D. 50'], answer: 'A' },
+    { q: 'What is φ(49)?', opts: ['A. 42', 'B. 36', 'C. 30', 'D. 40'], answer: 'A' },
+    { q: 'What is a strobogrammatic number?', opts: ['A) A number that is a palindrome', 'B) A number that appears the same when rotated 180 degrees', 'C) A number that is divisible by 11', 'D) A number with only even digits'], answer: 'B' },
+    { q: 'What property do all strobogrammatic numbers share?', opts: ['A) They are even numbers', 'B) They contain only mirror-symmetric digits', 'C) They look the same when viewed upside down', 'D) They are always palindromes'], answer: 'C' },
+    { q: 'Which pair is not valid in strobogrammatic numbers?', opts: ['A) (6,9)', 'B) (1, 1)', 'C) (2, 2)', 'D) (8,8)'], answer: 'C' },
+    { q: 'How many 2-digit strobogrammatic numbers are there?', opts: ['A. 3', 'B. 4', 'C. 5', 'D. 6'], answer: 'B' },
+    { q: 'Which system cannot be solved using CRT? `x≡3 mod 6, x≡4 mod 8`?', opts: ['A. Yes', 'B. No', 'C. Cannot be solved', 'D. Only one solution'], answer: 'C' },
+    { q: 'What is the value of x that satisfies: x≡2 mod 3, x≡3 mod 4, x≡2 mod 5?', opts: ['A. 47', 'B. 37', 'C. 27', 'D. 17'], answer: 'A' },
+    { q: 'How many leaders are there in array [5, 3, 20, 15, 8, 3]?', opts: ['A. 1', 'B. 2', 'C. 3', 'D. 4'], answer: 'D' },
+    { q: 'How many swaps does selection sort perform in the worst case for an array of size n?', opts: ['A. O(n²)', 'B. O(n log n)', 'C. O(n)', 'D. Depends on data'], answer: 'C' },
+    { q: 'What is the time complexity of the Karatsuba algorithm?', opts: ['A. O(n²)', 'B. O(n log n)', 'C. O(n^1.585)', 'D. O(n)'], answer: 'C' },
+];
+
 
 const QuestionItem = ({ question, answer, num, colorClass }: { question: string, answer: React.ReactNode, num: number, colorClass: string }) => {
     const [isOpen, setIsOpen] = useState(false);
@@ -430,7 +491,7 @@ export default function QuestionPaper() {
                 : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
-            Part C (35 marks)
+            Part C (MCQs)
           </button>
            <button
             onClick={() => setActiveSection('partD')}
@@ -480,51 +541,20 @@ export default function QuestionPaper() {
         <div className="bg-white rounded-xl shadow-sm p-6 border border-slate-200">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-2xl font-bold text-slate-900">Part C - Multiple Choice</h2>
-            <span className="text-sm text-slate-600">All questions compulsory | 1 mark each</span>
+            <span className="text-sm text-slate-600">All questions compulsory</span>
           </div>
           <div className="space-y-3">
-            {[
-              { q: 'Which operator has the highest precedence in Java?', opts: ['a) +', 'b) *', 'c) ++', 'd) ='], answer: 'c' },
-              { q: 'Which of these is not a Java I/O class?', opts: ['a) BufferedReader', 'b) Scanner', 'c) DataStream', 'd) InputReader'], answer: 'd' },
-              { q: 'The control structure \'switch\' in Java is best suited for:', opts: ['a) Range testing', 'b) Multiple choices', 'c) Loops', 'd) Recursion'], answer: 'b' },
-              { q: 'Time complexity of Binary Search is:', opts: ['a) O(n)', 'b) O(log n)', 'c) O(n log n)', 'd) O(n²)'], answer: 'b' },
-              { q: 'Worst case time complexity of Quick Sort is:', opts: ['a) O(n log n)', 'b) O(n²)', 'c) O(log n)', 'd) O(n)'], answer: 'b' },
-              { q: 'Space complexity of Selection Sort is:', opts: ['a) O(1)', 'b) O(n)', 'c) O(log n)', 'd) O(n²)'], answer: 'a' },
-              { q: 'GCD(48, 18) using Euclid\'s Algorithm is:', opts: ['a) 6', 'b) 12', 'c) 18', 'd) 24'], answer: 'a' },
-              { q: 'Booth\'s Algorithm is used for:', opts: ['a) Division', 'b) Multiplication of signed numbers', 'c) Sorting', 'd) Modular arithmetic'], answer: 'b' },
-              { q: 'Chinese Remainder Theorem deals with:', opts: ['a) Linear equations', 'b) Congruences', 'c) Arrays', 'd) Graphs'], answer: 'b' },
-              { q: 'Time complexity of Segmented Sieve is:', opts: ['a) O(n log log n)', 'b) O(√n log log n)', 'c) O(n²)', 'd) O(log n)'], answer: 'b' },
-              { q: 'Euler\'s Phi function φ(10) = ?', opts: ['a) 2', 'b) 4', 'c) 5', 'd) 6'], answer: 'b' },
-              { q: 'Binary representation of 15 is:', opts: ['a) 1111', 'b) 1001', 'c) 1100', 'd) 1010'], answer: 'a' },
-              { q: 'After swapping nibbles of byte 100 in decimal, result is:', opts: ['a) 70', 'b) 100', 'c) 134', 'd) 160'], answer: 'c' },
-              { q: 'Binary representation of 9 is \'1001\'. Is it a palindrome?', opts: ['a) Yes', 'b) No'], answer: 'a' },
-              { q: 'Leader elements in [16, 17, 4, 3, 5, 2] are:', opts: ['a) 16,17', 'b) 17,5,2', 'c) 17,4', 'd) 5,2'], answer: 'b' },
-              { q: 'Maximum product subarray of [2,3,-2,4] is:', opts: ['a) 6', 'b) 8', 'c) 4', 'd) -2'], answer: 'a' },
-              { q: 'Max equilibrium sum in [2,3,-1,8,4] is:', opts: ['a) 7', 'b) 8', 'c) 10', 'd) 14'], answer: 'c' },
-              { q: 'Maximum sum of hourglass in 6x6 matrix is solved in:', opts: ['a) O(n²)', 'b) O(n³)', 'c) O(n)', 'd) O(log n)'], answer: 'a' },
-              { q: 'Karatsuba Algorithm uses how many multiplications for 2-digit numbers?', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 5'], answer: 'b' },
-              { q: 'Manacher\'s Algorithm time complexity is:', opts: ['a) O(n)', 'b) O(n log n)', 'c) O(n²)', 'd) O(√n)'], answer: 'a' },
-              { q: 'N Queens problem can be solved using:', opts: ['a) Greedy', 'b) Backtracking', 'c) Divide & Conquer', 'd) Dynamic Programming'], answer: 'b' },
-              { q: 'Josephus Problem with n=5, k=2 ends at position:', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 5'], answer: 'b' },
-              { q: 'Alice Apple Tree is a problem of:', opts: ['a) Trees', 'b) Simulation', 'c) Graph traversal', 'd) Sorting'], answer: 'b' },
-              { q: 'Toggle Switch problem uses:', opts: ['a) Bit manipulation', 'b) Arrays', 'c) Hashing', 'd) BFS'], answer: 'a' },
-              { q: 'Best case time complexity of Quick Sort is:', opts: ['a) O(n)', 'b) O(n log n)', 'c) O(n²)', 'd) O(log n)'], answer: 'b' },
-              { q: 'Selection Sort performs how many swaps in worst case?', opts: ['a) O(n²)', 'b) O(n)', 'c) O(log n)', 'd) O(1)'], answer: 'b' },
-              { q: 'Lexicographically first palindrome of \'abc\' is:', opts: ['a) \'aba\'', 'b) \'cac\'', 'c) \'bcb\'', 'd) \'abc\''], answer: 'a' },
-              { q: 'Sorted unique permutations of \'aab\' are:', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 6'], answer: 'b' },
-              { q: 'Combination formula for nCk is:', opts: ['a) n!/(k!(n-k)!)', 'b) n!/k!', 'c) n!×k!', 'd) (n-k)!/n!'], answer: 'a' },
-              { q: 'Majority element in [3,3,4,2,3,3,5] is:', opts: ['a) 2', 'b) 3', 'c) 4', 'd) 5'], answer: 'b' }
-            ].map((item, index) => (
+            {allMCQs.map((item, index) => (
               <div key={index} className="border-l-4 border-orange-400 pl-4 py-3 hover:bg-slate-50 transition-colors">
                 <div className="flex items-start space-x-3">
-                  <span className="font-bold text-orange-600 flex-shrink-0">{index + 11}.</span>
+                  <span className="font-bold text-orange-600 flex-shrink-0">{index + 1}.</span>
                   <div className="flex-1">
                     <p className="text-slate-700 mb-2 font-medium">{item.q}</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 ml-4">
                       {item.opts.map((opt, i) => (
                         <div key={i} className="flex items-center space-x-2">
-                          <CheckCircle2 className={`w-4 h-4 ${opt.startsWith(item.answer + ')') ? 'text-green-600' : 'text-slate-300'}`} />
-                          <span className={`text-sm ${opt.startsWith(item.answer + ')') ? 'text-green-700 font-semibold' : 'text-slate-600'}`}>{opt}</span>
+                          <CheckCircle2 className={`w-4 h-4 ${opt.charAt(0).toLowerCase() === item.answer.toLowerCase() ? 'text-green-600' : 'text-slate-300'}`} />
+                          <span className={`text-sm ${opt.charAt(0).toLowerCase() === item.answer.toLowerCase() ? 'text-green-700 font-semibold' : 'text-slate-600'}`}>{opt}</span>
                         </div>
                       ))}
                     </div>
